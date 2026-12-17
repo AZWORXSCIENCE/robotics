@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.2.0",
+  "id": "robotics.fundamentals.virtual-robot-simulation",
+  "title": "Virtual Robot Simulation",
+  "domain": "robotics",
+  "level": "beginner",
+  "version": "0.1.0",
+  "language": "en",
+  "license": "NOASSERTION",
+  "prerequisites": ["robotics.fundamentals.kinematics", "robotics.fundamentals.feedback-control", "computer-science.algorithms.algorithm-design"],
+  "learning_objectives": [
+    "Explain the scientific purpose of robotic simulation and articulate model abstraction from source system to discrete executable simulator.",
+    "Formulate finite two-dimensional grid worlds, virtual token states, symbolic actions, and virtual observations as a deterministic finite-state transition system.",
+    "Specify deterministic transition guards enforcing grid boundaries, obstacle avoidance, and verifiable simulation invariants.",
+    "Verify trajectory evolution, boundary collisions, invalid input rejection, and exact reproducibility on bounded offline simulations.",
+    "Distinguish code verification from empirical model validation and explain the simulation-to-reality gap."
+  ],
+  "assumptions": [
+    "The simulated environment is a finite discrete 2D integer grid of size W x H with static obstacle cells and four cardinal headings {N, E, S, W}.",
+    "Each symbolic action executes instantaneously on an abstract discrete step index k = 0, 1, ..., N with zero continuous physics, slip, or delay.",
+    "All state transitions and virtual observations are purely deterministic functions of state, action, and static grid map.",
+    "Computational resources are explicitly bounded (1 <= W, H <= 100; action sequences <= 500) for safe offline classroom execution."
+  ],
+  "equations": [
+    {
+      "latex": "s_{k+1} = \\delta(s_k, a_k), \\quad s_k \\in Q, \\; a_k \\in \\Sigma",
+      "symbols": [
+        {"symbol": "s_k, s_{k+1}", "meaning": "discrete virtual robot states at steps k and k+1", "unit": "dimensionless"},
+        {"symbol": "\\delta", "meaning": "deterministic state-transition function mapping Q x Sigma to Q", "unit": "dimensionless"},
+        {"symbol": "a_k", "meaning": "symbolic action executed at step k", "unit": "dimensionless"},
+        {"symbol": "Q", "meaning": "finite set of valid virtual states", "unit": "dimensionless"},
+        {"symbol": "\\Sigma", "meaning": "finite symbolic action alphabet", "unit": "dimensionless"}
+      ]
+    },
+    {
+      "latex": "o_k = h(s_k)",
+      "symbols": [
+        {"symbol": "o_k", "meaning": "deterministic virtual observation at step k", "unit": "dimensionless"},
+        {"symbol": "h", "meaning": "observation function mapping states to structured observations", "unit": "dimensionless"},
+        {"symbol": "s_k", "meaning": "underlying virtual state at step k", "unit": "dimensionless"}
+      ]
+    },
+    {
+      "latex": "|Q_{\\text{grid}}| = (W \\cdot H - |\\mathcal{O}|) \\cdot |\\Theta|",
+      "symbols": [
+        {"symbol": "|Q_{\\text{grid}}|", "meaning": "number of valid free pose states in the finite grid world", "unit": "dimensionless"},
+        {"symbol": "W", "meaning": "grid width in cells", "unit": "grid_cell"},
+        {"symbol": "H", "meaning": "grid height in cells", "unit": "grid_cell"},
+        {"symbol": "|\\mathcal{O}|", "meaning": "cardinality of static obstacle cell set", "unit": "dimensionless"},
+        {"symbol": "|\\Theta|", "meaning": "number of discrete cardinal headings (4)", "unit": "dimensionless"}
+      ]
+    },
+    {
+      "latex": "d_1(p, g) = |x - x_g| + |y - y_g|",
+      "symbols": [
+        {"symbol": "d_1(p, g)", "meaning": "Manhattan (L1) grid distance between cell p and goal g", "unit": "grid_cell"},
+        {"symbol": "x, y", "meaning": "current integer cell coordinates", "unit": "grid_cell"},
+        {"symbol": "x_g, y_g", "meaning": "goal integer cell coordinates", "unit": "grid_cell"}
+      ]
+    }
+  ],
+  "references": ["zeigler2019simulation", "collins2021simulators", "sipser2012computation", "craig2018robotics", "thrun2005probabilistic", "lynch2017modern", "ieee2019floating"],
+  "validation": {
+    "level": "L0",
+    "limitations": [
+      "Preliminary L0 research draft pending independent human scientific review and formal rights clearance.",
+      "Strictly offline, bounded classroom 2D grid-token simulation; excludes physical robot operation, real-world navigation, autonomous vehicles, drones, targeting, and operational deployment.",
+      "Discrete finite-state transitions omit continuous rigid-body contact dynamics, slip, sensor noise, asynchronous latency, and sim-to-real transfer dynamics."
+    ]
+  },
+  "evidence": ["evidence.md"]
+}

@@ -1,0 +1,22 @@
+{
+  "concept_id": "robotics.fundamentals.coordinate-systems",
+  "version": "0.1.0",
+  "execution_status": "PASS (pre-export Python 3.11.8 sandbox: 14/14 RFC-8259 JSON cases + 2/2 direct NaN/Inf probes; repository CI NOT RUN)",
+  "tolerance_policy": "abs_tol=1e-12 and rel_tol=1e-12 for IEEE 754 binary64 transcendental evaluations; exact checks for exceptions.",
+  "cases": [
+    {"id": "COORD_N01", "category": "normal", "function": "degrees_to_radians", "input": {"angle_deg": 90.0}, "expected": 1.5707963267948966, "analytical_reference": "Exact identity: 90 * pi / 180 = pi / 2.", "abs_tol": 1e-12, "rel_tol": 1e-12},
+    {"id": "COORD_N02", "category": "normal", "function": "rotate_point_2d", "input": {"point": [1.0, 0.0], "theta_rad": 1.5707963267948966, "mode": "active"}, "expected": [0.0, 1.0], "analytical_reference": "Active +pi/2 CCW rotation maps e_1=(1,0) to e_2=(0,1).", "abs_tol": 1e-12, "rel_tol": 1e-12},
+    {"id": "COORD_N03", "category": "normal", "function": "rotate_point_2d", "input": {"point": [1.0, 0.0], "theta_rad": 1.5707963267948966, "mode": "passive"}, "expected": [0.0, -1.0], "analytical_reference": "Passive +pi/2 frame rotation uses R(pi/2)^T, mapping (1,0) to (0,-1).", "abs_tol": 1e-12, "rel_tol": 1e-12},
+    {"id": "COORD_N04", "category": "normal", "function": "local_to_global_2d", "input": {"local_point": [2.0, 0.0], "frame_origin": [3.0, 4.0], "frame_theta_rad": 1.5707963267948966}, "expected": [3.0, 6.0], "analytical_reference": "R(pi/2)*[2,0]^T + [3,4]^T = [3,6]^T.", "abs_tol": 1e-12, "rel_tol": 1e-12},
+    {"id": "COORD_I01", "category": "invariant", "function": "global_to_local_2d", "input": {"global_point": [3.0, 6.0], "frame_origin": [3.0, 4.0], "frame_theta_rad": 1.5707963267948966}, "expected": [2.0, 0.0], "analytical_reference": "Exact inverse recovery: R(pi/2)^T*([3,6]^T - [3,4]^T) = [2,0]^T.", "abs_tol": 1e-12, "rel_tol": 1e-12},
+    {"id": "COORD_N05", "category": "normal", "function": "compose_transforms_2d", "input": {"origin_ab": [1.0, 0.0], "theta_ab_rad": 1.5707963267948966, "origin_bc": [2.0, 0.0], "theta_bc_rad": 1.5707963267948966}, "expected": {"origin": [1.0, 2.0], "theta_rad": 3.141592653589793}, "analytical_reference": "T_AB*T_BC yields t_AC=[1,2]^T and theta_AC=pi.", "abs_tol": 1e-12, "rel_tol": 1e-12},
+    {"id": "COORD_B01", "category": "boundary", "function": "rotate_point_2d", "input": {"point": [3.0, -4.0], "theta_rad": 0.0, "mode": "active"}, "expected": [3.0, -4.0], "analytical_reference": "Zero rotation R(0)=I_2 preserves every point.", "abs_tol": 1e-12, "rel_tol": 1e-12},
+    {"id": "COORD_B02", "category": "numerical_precision", "function": "rotate_point_2d", "input": {"point": [3.0, -4.0], "theta_rad": 6.283185307179586, "mode": "active"}, "expected": [3.0, -4.0], "analytical_reference": "Full 2*pi rotation equals identity analytically.", "abs_tol": 1e-12, "rel_tol": 1e-12},
+    {"id": "COORD_B03", "category": "boundary", "function": "rotate_point_2d", "input": {"point": [0.0, 5.0], "theta_rad": -1.5707963267948966, "mode": "active"}, "expected": [5.0, 0.0], "analytical_reference": "Clockwise (-pi/2) active rotation of (0,5) yields (5,0).", "abs_tol": 1e-12, "rel_tol": 1e-12},
+    {"id": "COORD_D01", "category": "degenerate", "function": "euclidean_distance_2d", "input": {"point_a": [2.5, -1.5], "point_b": [2.5, -1.5]}, "expected": 0.0, "analytical_reference": "Coincident points have exact distance 0.", "abs_tol": 1e-12, "rel_tol": 1e-12},
+    {"id": "COORD_I02", "category": "invariant", "function": "check_orthogonality_2d", "input": {"theta_rad": 1.2345}, "expected": {"max_identity_error": 0.0, "determinant": 1.0}, "analytical_reference": "R^T R = I_2 and det(R) = 1.", "abs_tol": 1e-12, "rel_tol": 1e-12},
+    {"id": "COORD_E01", "category": "invalid", "function": "rotate_point_2d", "input": {"point": [1.0], "theta_rad": 0.5, "mode": "active"}, "expected_exception": "ValueError", "analytical_reference": "1-element list violates 2D point [x, y].", "abs_tol": 0.0, "rel_tol": 0.0},
+    {"id": "COORD_E02", "category": "invalid", "function": "rotate_point_2d", "input": {"point": [1.0, 2.0], "theta_rad": 0.5, "mode": "diagonal"}, "expected_exception": "ValueError", "analytical_reference": "Only 'active' and 'passive' modes are valid.", "abs_tol": 0.0, "rel_tol": 0.0},
+    {"id": "COORD_E03", "category": "invalid", "function": "degrees_to_radians", "input": {"angle_deg": true}, "expected_exception": "TypeError", "analytical_reference": "Booleans must be explicitly rejected.", "abs_tol": 0.0, "rel_tol": 0.0}
+  ]
+}

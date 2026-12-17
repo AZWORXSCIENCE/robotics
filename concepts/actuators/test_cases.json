@@ -1,0 +1,21 @@
+{
+  "concept_id": "robotics.fundamentals.actuators",
+  "version": "0.1.0",
+  "execution_status": "PASS (pre-export Python 3.11.8 sandbox: 13/13 RFC-8259 JSON cases + 2/2 direct NaN/Inf probes; repository CI NOT RUN)",
+  "tolerance_policy": "abs_tol=1e-12 and rel_tol=1e-12 for IEEE 754 binary64 floating-point mechanics and saturation outputs; exact checks for booleans, grid coordinates, and exceptions.",
+  "cases": [
+    {"id": "ACT_N01", "category": "normal", "function": "saturate_command", "input": {"command": 3.5, "min_limit": -5.0, "max_limit": 5.0}, "expected": 3.5, "analytical_reference": "3.5 lies inside [-5, 5].", "abs_tol": 1e-12, "rel_tol": 1e-12},
+    {"id": "ACT_N02", "category": "normal", "function": "apply_bounded_action_1d", "input": {"state": 2.0, "command": 1.5, "max_step": 2.0}, "expected": {"next_state": 3.5, "applied_command": 1.5, "saturated": false}, "analytical_reference": "2.0 + 1.5 = 3.5, unsaturated.", "abs_tol": 1e-12, "rel_tol": 1e-12},
+    {"id": "ACT_N03", "category": "normal", "function": "apply_discrete_grid_action", "input": {"position": [1, 1], "action": "RIGHT", "grid_width": 5, "grid_height": 5}, "expected": {"position": [2, 1], "blocked": false}, "analytical_reference": "RIGHT moves (1,1) -> (2,1).", "abs_tol": 0.0, "rel_tol": 0.0},
+    {"id": "ACT_N04", "category": "normal", "function": "conceptual_acceleration", "input": {"net_force_n": 12.0, "mass_kg": 3.0}, "expected": 4.0, "analytical_reference": "12 / 3 = 4.0 m/s^2.", "abs_tol": 1e-12, "rel_tol": 1e-12},
+    {"id": "ACT_N05", "category": "normal", "function": "conceptual_constant_force_work", "input": {"force_n": 10.0, "displacement_m": 2.5}, "expected": 25.0, "analytical_reference": "10 * 2.5 = 25.0 J.", "abs_tol": 1e-12, "rel_tol": 1e-12},
+    {"id": "ACT_N06", "category": "normal", "function": "conceptual_energy_efficiency", "input": {"useful_work_out_j": 75.0, "energy_in_j": 100.0}, "expected": {"efficiency": 0.75, "energy_loss_j": 25.0}, "analytical_reference": "eta=0.75, loss=25.0 J.", "abs_tol": 1e-12, "rel_tol": 1e-12},
+    {"id": "ACT_B01", "category": "boundary", "function": "apply_bounded_action_1d", "input": {"state": 2.0, "command": 6.0, "max_step": 2.0}, "expected": {"next_state": 4.0, "applied_command": 2.0, "saturated": true}, "analytical_reference": "6.0 saturates to +2.0.", "abs_tol": 1e-12, "rel_tol": 1e-12},
+    {"id": "ACT_B02", "category": "boundary", "function": "saturate_command", "input": {"command": -9.0, "min_limit": -4.0, "max_limit": 4.0}, "expected": -4.0, "analytical_reference": "Lower clamp -4.0.", "abs_tol": 1e-12, "rel_tol": 1e-12},
+    {"id": "ACT_B03", "category": "simulation_boundary", "function": "apply_discrete_grid_action", "input": {"position": [0, 2], "action": "LEFT", "grid_width": 5, "grid_height": 5}, "expected": {"position": [0, 2], "blocked": true}, "analytical_reference": "West border blocks x=-1.", "abs_tol": 0.0, "rel_tol": 0.0},
+    {"id": "ACT_B04", "category": "boundary", "function": "apply_rate_limited_sequence", "input": {"commands": [5.0, 5.0, 5.0], "initial_output": 0.0, "max_delta": 2.0, "min_limit": -4.0, "max_limit": 4.0}, "expected": [2.0, 4.0, 4.0], "analytical_reference": "Slew-rate increments reach ceiling 4.0.", "abs_tol": 1e-12, "rel_tol": 1e-12},
+    {"id": "ACT_D01", "category": "degenerate", "function": "conceptual_energy_efficiency", "input": {"useful_work_out_j": 0.0, "energy_in_j": 50.0}, "expected": {"efficiency": 0.0, "energy_loss_j": 50.0}, "analytical_reference": "Stalled zero-work case.", "abs_tol": 1e-12, "rel_tol": 1e-12},
+    {"id": "ACT_E01", "category": "invalid", "function": "conceptual_energy_efficiency", "input": {"useful_work_out_j": 120.0, "energy_in_j": 100.0}, "expected_exception": "ValueError", "analytical_reference": "Violates energy conservation.", "abs_tol": 0.0, "rel_tol": 0.0},
+    {"id": "ACT_E02", "category": "invalid", "function": "conceptual_acceleration", "input": {"net_force_n": 10.0, "mass_kg": 0.0}, "expected_exception": "ValueError", "analytical_reference": "Zero mass is invalid.", "abs_tol": 0.0, "rel_tol": 0.0}
+  ]
+}

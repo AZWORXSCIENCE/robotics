@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.2.0",
+  "id": "robotics.fundamentals.actuators",
+  "title": "Actuators",
+  "domain": "robotics",
+  "level": "beginner",
+  "version": "0.1.0",
+  "language": "en",
+  "license": "NOASSERTION",
+  "prerequisites": ["physics.mechanics.newtons-second-law", "physics.mechanics.energy-conservation"],
+  "learning_objectives": [
+    "Define actuation conceptually and distinguish acting (command-to-state change) from sensing (state-to-observation mapping).",
+    "Connect introductory physical actuation principles to Newton's second law, mechanical work, conservation of energy, efficiency, and degrees of freedom.",
+    "Summarize common physical actuator categories (electric, hydraulic, pneumatic, and thermal/piezoelectric) strictly for non-operational scientific literacy.",
+    "Formulate discrete virtual actions, bounded state updates, amplitude saturation, and slew-rate limits as pure mathematical operators.",
+    "Explain key differences between idealized simulated actions and real physical actuators."
+  ],
+  "assumptions": [
+    "Virtual actuation models represent actions as deterministic bounded updates to abstract 1D scalar or 2D finite-grid states.",
+    "Introductory force, acceleration, and mechanical work relations assume a rigid point mass under constant collinear net force in an inertial frame using SI units.",
+    "Idealized energy conversion accounting enforces conservation of energy (0 <= E_out <= E_in) without modeling internal thermal, magnetic, or fluid loss dynamics.",
+    "Physical actuator categories are introduced purely for scientific literacy; hardware selection, electrical wiring, mechanical sizing, and equipment operation are excluded."
+  ],
+  "equations": [
+    {
+      "latex": "F_{\\text{net}} = m a",
+      "symbols": [
+        {"symbol": "F_{\\text{net}}", "meaning": "net external translational force", "unit": "N"},
+        {"symbol": "m", "meaning": "strictly positive constant mass", "unit": "kg"},
+        {"symbol": "a", "meaning": "translational acceleration", "unit": "m/s^2"}
+      ]
+    },
+    {
+      "latex": "W = F \\Delta s",
+      "symbols": [
+        {"symbol": "W", "meaning": "mechanical work done by a constant collinear force", "unit": "J"},
+        {"symbol": "F", "meaning": "constant force along displacement axis", "unit": "N"},
+        {"symbol": "\\Delta s", "meaning": "translational displacement", "unit": "m"}
+      ]
+    },
+    {
+      "latex": "\\eta = \\frac{E_{\\text{out}}}{E_{\\text{in}}}, \\quad E_{\\text{loss}} = E_{\\text{in}} - E_{\\text{out}}",
+      "symbols": [
+        {"symbol": "\\eta", "meaning": "idealized energy conversion efficiency (0 <= eta <= 1)", "unit": "dimensionless"},
+        {"symbol": "E_{\\text{out}}", "meaning": "useful mechanical work output", "unit": "J"},
+        {"symbol": "E_{\\text{in}}", "meaning": "total supplied input energy", "unit": "J"},
+        {"symbol": "E_{\\text{loss}}", "meaning": "energy dissipated to heat, friction, or sound", "unit": "J"}
+      ]
+    },
+    {
+      "latex": "\\operatorname{sat}(u;\\; u_{\\min}, u_{\\max}) = \\min\\!\\left(u_{\\max},\\; \\max(u_{\\min},\\; u)\\right)",
+      "symbols": [
+        {"symbol": "u", "meaning": "requested abstract scalar command", "unit": "sim_unit"},
+        {"symbol": "u_{\\min}", "meaning": "lower amplitude saturation bound", "unit": "sim_unit"},
+        {"symbol": "u_{\\max}", "meaning": "upper amplitude saturation bound", "unit": "sim_unit"}
+      ]
+    },
+    {
+      "latex": "x_{k+1} = x_k + \\operatorname{sat}(u_k;\\; -u_{\\max}, u_{\\max})",
+      "symbols": [
+        {"symbol": "x_k, x_{k+1}", "meaning": "virtual scalar state before and after step k", "unit": "sim_unit"},
+        {"symbol": "u_k", "meaning": "requested virtual state-change command", "unit": "sim_unit"},
+        {"symbol": "u_{\\max}", "meaning": "maximum permitted step magnitude", "unit": "sim_unit"}
+      ]
+    }
+  ],
+  "references": ["siciliano2009robotics", "iso2021robotics", "asada2005mitocw", "moebs2016physics", "lynch2017modern", "astrom2021feedback", "bipm2026si", "ieee2019floating"],
+  "validation": {
+    "level": "L0",
+    "limitations": [
+      "Preliminary L0 research draft pending independent human scientific review and formal rights clearance.",
+      "Strictly non-operational classroom scope; excludes electrical wiring, motor selection, mechanical sizing, power electronics, and physical equipment instructions.",
+      "Abstract state-change operators omit physical friction, backlash, deadzone, inertia, thermal limits, and torque-speed coupling."
+    ]
+  },
+  "evidence": ["evidence.md"]
+}

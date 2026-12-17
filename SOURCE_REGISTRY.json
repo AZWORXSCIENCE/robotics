@@ -1,0 +1,472 @@
+{
+  "schema_version": "1.2.0",
+  "organization": "AZWORXSCIENCE",
+  "mission": "08 — Applied & Advanced Sciences",
+  "discipline": "robotics",
+  "generated_date": "2026-12-17",
+  "validation_level": "L0",
+  "license": "NOASSERTION",
+  "total_verified_sources": 17,
+  "sources": [
+    {
+      "citation_key": "lynch2017modern",
+      "title": "Modern Robotics: Mechanics, Planning, and Control",
+      "authors": ["Kevin M. Lynch", "Frank C. Park"],
+      "institution": "Northwestern University; Seoul National University",
+      "year": 2017,
+      "publisher": "Cambridge University Press",
+      "isbn": "978-1-107-15630-2",
+      "doi": "10.1017/9781316661239",
+      "url": "https://hades.mech.northwestern.edu/images/7/7f/MR.pdf",
+      "access_date": "2026-12-17",
+      "verified_locations": [
+        "Chapter 2 (Configuration Space, p. 11), Section 2.1 (Degrees of Freedom of a Rigid Body, p. 12)",
+        "Chapter 3 (Rigid-Body Motions, p. 59), Section 3.1 (Rigid-Body Motions in the Plane, p. 62), Section 3.2.1 (Rotation Matrices, p. 68), Section 3.2.2 (Angular Velocities, p. 76)",
+        "Chapter 11 (Robot Control, p. 403), Section 11.1 (Control System Overview, p. 404), Section 11.2 (Error Dynamics, pp. 405-406)"
+      ],
+      "applicable_concepts": [
+        "robotics.fundamentals.coordinate-systems",
+        "robotics.fundamentals.kinematics",
+        "robotics.fundamentals.actuators",
+        "robotics.fundamentals.feedback-control",
+        "robotics.fundamentals.virtual-robot-simulation"
+      ],
+      "claim_relationships": [
+        "Planar rigid-body 3-DOF configuration space (x, y, theta), SO(2) proper rotation matrix orthogonality and determinant +1, active vs. passive interpretations, and SE(2) rigid transformations.",
+        "Separation of kinematic geometry from dynamics and conceptual error dynamics in closed-loop feedback."
+      ],
+      "accessibility": "Author-hosted free personal-use preprint PDF publicly accessible online; commercial print/eBook published by Cambridge University Press.",
+      "known_rights": "Copyright (c) Kevin M. Lynch and Frank C. Park 2017, Cambridge University Press; preprint distributed for personal educational reading.",
+      "rights_status": "copyrighted-reference-only-formal-clearance-deferred"
+    },
+    {
+      "citation_key": "craig2018robotics",
+      "title": "Introduction to Robotics: Mechanics and Control",
+      "authors": ["John J. Craig"],
+      "institution": "Pearson Education",
+      "year": 2018,
+      "edition": "4th",
+      "publisher": "Pearson",
+      "isbn": "978-0-13-348979-8",
+      "doi": null,
+      "url": "https://www.pearson.com/en-us/subject-catalog/p/introduction-to-robotics-mechanics-and-control/P200000003304/9780137848744",
+      "access_date": "2026-12-17",
+      "verified_locations": [
+        "Chapter 1 (Introduction; Global Edition p. 9)",
+        "Chapter 2 (Spatial Descriptions and Transformations; Global Edition p. 29): Sections 2.2 (Descriptions), 2.3 (Mappings), 2.4 (Operators)",
+        "Chapter 3 (Manipulator Kinematics; Global Edition p. 75), Chapter 6 (Manipulator Dynamics; Global Edition p. 185), Chapter 9 (Linear Control; Global Edition p. 293), Chapter 13 (Off-Line Programming Systems; Global Edition p. 397)"
+      ],
+      "applicable_concepts": [
+        "robotics.fundamentals.coordinate-systems",
+        "robotics.fundamentals.kinematics",
+        "robotics.fundamentals.feedback-control",
+        "robotics.fundamentals.virtual-robot-simulation"
+      ],
+      "claim_relationships": [
+        "Formal separation between frame descriptions, passive frame-to-frame mappings, and active geometric operators.",
+        "Separation of kinematics from dynamics, introductory linear error-driven feedback, and role of off-line simulation prior to physical deployment."
+      ],
+      "accessibility": "Commercial textbook (Pearson); authorized Global Edition ISBN 978-1-292-16493-9; table of contents and front matter verified via publisher catalog and preview.",
+      "known_rights": "Copyright (c) Pearson Education; All rights reserved.",
+      "rights_status": "copyrighted-reference-only-formal-clearance-deferred"
+    },
+    {
+      "citation_key": "siciliano2009robotics",
+      "title": "Robotics: Modelling, Planning and Control",
+      "authors": ["Bruno Siciliano", "Lorenzo Sciavicco", "Luigi Villani", "Giuseppe Oriolo"],
+      "institution": "University of Naples Federico II; University of Rome La Sapienza",
+      "year": 2009,
+      "publisher": "Springer London",
+      "series": "Advanced Textbooks in Control and Signal Processing",
+      "isbn": "978-1-84628-641-4",
+      "doi": "10.1007/978-1-84628-642-1",
+      "url": "https://doi.org/10.1007/978-1-84628-642-1",
+      "access_date": "2026-12-17",
+      "verified_locations": [
+        "Chapter 2 (Kinematics)",
+        "Chapter 3 (Differential Kinematics and Statics)",
+        "Chapter 5 (Actuators and Sensors)",
+        "Chapter 6 (Control Architecture)"
+      ],
+      "applicable_concepts": [
+        "robotics.fundamentals.kinematics",
+        "robotics.fundamentals.virtual-sensors",
+        "robotics.fundamentals.actuators"
+      ],
+      "claim_relationships": [
+        "Foundational robotic kinematics terminology.",
+        "Non-operational scientific-literacy taxonomy of electric, hydraulic, and pneumatic actuators and proprioceptive vs. exteroceptive sensors."
+      ],
+      "accessibility": "Commercial academic textbook via SpringerLink (eBook ISBN 978-1-84628-642-1).",
+      "known_rights": "Copyright (c) Springer-Verlag London Limited 2009; All rights reserved.",
+      "rights_status": "copyrighted-reference-only-formal-clearance-deferred"
+    },
+    {
+      "citation_key": "thrun2005probabilistic",
+      "title": "Probabilistic Robotics",
+      "authors": ["Sebastian Thrun", "Wolfram Burgard", "Dieter Fox"],
+      "institution": "Stanford University; University of Freiburg; University of Washington",
+      "year": 2005,
+      "publisher": "The MIT Press",
+      "series": "Intelligent Robotics and Autonomous Agents",
+      "isbn": "978-0-262-20162-9",
+      "doi": null,
+      "url": "https://dblp.org/rec/books/daglib/0014221",
+      "access_date": "2026-12-17",
+      "verified_locations": [
+        "Chapter 1 (Introduction)",
+        "Chapter 2 (Recursive State Estimation: latent state x_t, observations z_t, controls u_t)",
+        "Chapter 5 (Robot Motion)",
+        "Chapter 6 (Robot Perception, Sections 6.1-6.3)"
+      ],
+      "applicable_concepts": [
+        "robotics.fundamentals.virtual-sensors",
+        "robotics.fundamentals.virtual-robot-simulation"
+      ],
+      "claim_relationships": [
+        "Distinction between underlying latent states and noisy or partial sensor observations.",
+        "Conceptual separation of state-transition models and observation functions in virtual robotics abstractions."
+      ],
+      "accessibility": "Commercial academic monograph published by The MIT Press; bibliographic metadata verified via DBLP.",
+      "known_rights": "Copyright (c) Massachusetts Institute of Technology; All rights reserved.",
+      "rights_status": "copyrighted-reference-only-formal-clearance-deferred"
+    },
+    {
+      "citation_key": "astrom2021feedback",
+      "title": "Feedback Systems: An Introduction for Scientists and Engineers",
+      "authors": ["Karl Johan Åström", "Richard M. Murray"],
+      "institution": "Lund University; California Institute of Technology",
+      "year": 2021,
+      "edition": "2nd",
+      "publisher": "Princeton University Press",
+      "isbn": "978-0-691-19398-4",
+      "doi": null,
+      "url": "https://fbswiki.org/",
+      "access_date": "2026-12-17",
+      "verified_locations": [
+        "Chapter 1 (Introduction: What Is Feedback?, Feedback Properties)",
+        "Chapter 2 (Feedback Principles: Reference Tracking, Positive Feedback)",
+        "Chapter 3 (Modeling)",
+        "Chapter 5 (Dynamic Behavior: Qualitative Analysis, Stability)",
+        "Chapter 11 (PID Control: Basic Control Functions, Integrator Windup)"
+      ],
+      "applicable_concepts": [
+        "robotics.fundamentals.feedback-control",
+        "robotics.fundamentals.actuators"
+      ],
+      "claim_relationships": [
+        "Open-loop vs. closed-loop architectures, negative vs. positive feedback, equilibrium and stability, conceptual PID terms, and actuator saturation / integrator windup."
+      ],
+      "accessibility": "Free personal-use copyedited electronic PDF and companion wiki publicly hosted on FBSwiki; commercial print edition via Princeton University Press.",
+      "known_rights": "Print copyright Princeton University Press (All rights reserved); FBSwiki companion content CC BY-NC-SA; electronic PDF authorized for personal reading.",
+      "rights_status": "mixed-open-personal-use-formal-clearance-deferred"
+    },
+    {
+      "citation_key": "ogata1995discrete",
+      "title": "Discrete-Time Control Systems",
+      "authors": ["Katsuhiko Ogata"],
+      "institution": "University of Minnesota",
+      "year": 1995,
+      "edition": "2nd",
+      "publisher": "Prentice Hall",
+      "isbn": "978-0-13-034281-2",
+      "doi": null,
+      "url": "https://www.mathworks.com/academia/books/discrete-time-control-systems-ogata.html",
+      "access_date": "2026-12-17",
+      "verified_locations": [
+        "Chapter 1, Section 1-1 (Introduction: sampled-data signals vs. amplitude-quantized digital signals)",
+        "Discrete-time linear difference equation stability condition |a| < 1 (unit-circle criterion)"
+      ],
+      "applicable_concepts": [
+        "robotics.fundamentals.virtual-sensors",
+        "robotics.fundamentals.feedback-control"
+      ],
+      "claim_relationships": [
+        "Distinction between continuous, sampled-data, and amplitude-quantized digital signals.",
+        "Exact stability criterion |1 - K_p| < 1 for scalar first-order discrete-time linear recurrences."
+      ],
+      "accessibility": "Commercial academic textbook (Prentice Hall / Pearson); bibliographic record verified via MathWorks and library catalogs.",
+      "known_rights": "Copyright (c) Prentice Hall 1995; All rights reserved.",
+      "rights_status": "copyrighted-reference-only-formal-clearance-deferred"
+    },
+    {
+      "citation_key": "bipm2026si",
+      "title": "The International System of Units (SI), 9th Edition (2019), Version 4.01 (Revised June 2026)",
+      "authors": ["Bureau International des Poids et Mesures (BIPM)"],
+      "institution": "Bureau International des Poids et Mesures (BIPM)",
+      "year": 2026,
+      "edition": "9th (v4.01)",
+      "publisher": "BIPM",
+      "isbn": null,
+      "doi": "10.59161/AUEZ1291",
+      "url": "https://www.bipm.org/en/publications/si-brochure",
+      "access_date": "2026-12-17",
+      "verified_locations": [
+        "Section 1.1 (The SI and the defining constants)",
+        "Section 2.3.1 (Base units), Section 2.3.3 (Dimensions of quantities), Section 2.3.4 (Derived units, radian)",
+        "Section 5.4.7 (Quantities with the unit one / dimensionless quantities)"
+      ],
+      "applicable_concepts": [
+        "robotics.fundamentals.coordinate-systems",
+        "robotics.fundamentals.kinematics",
+        "robotics.fundamentals.virtual-sensors",
+        "robotics.fundamentals.actuators"
+      ],
+      "claim_relationships": [
+        "Authoritative definitions of SI base and coherent derived units (m, s, kg, rad, N, J) and formal treatment of plane angle and dimensionless ratios."
+      ],
+      "accessibility": "Open-access official PDF hosted directly by BIPM.",
+      "known_rights": "Creative Commons Attribution 4.0 International (CC BY 4.0).",
+      "rights_status": "open-cc-by-4.0-pending-project-rights-audit"
+    },
+    {
+      "citation_key": "jcgm2012vim",
+      "title": "International Vocabulary of Metrology - Basic and General Concepts and Associated Terms (VIM), 3rd Edition (2008 Version with Minor Corrections), JCGM 200:2012",
+      "authors": ["Joint Committee for Guides in Metrology (JCGM)"],
+      "institution": "Joint Committee for Guides in Metrology / BIPM",
+      "year": 2012,
+      "edition": "3rd",
+      "publisher": "BIPM",
+      "isbn": null,
+      "doi": "10.59161/JCGM200-2012",
+      "url": "https://www.bipm.org/documents/20126/2071204/JCGM_200_2012.pdf",
+      "access_date": "2026-12-17",
+      "verified_locations": [
+        "Clauses 1.1, 2.1, 2.3, 2.10, 2.11, 2.13, 2.15, 2.16, 2.17, 2.18, 2.19, 2.26, 2.30, 3.8, 4.1, 4.14, 4.15, 4.20"
+      ],
+      "applicable_concepts": [
+        "robotics.fundamentals.virtual-sensors",
+        "robotics.fundamentals.feedback-control"
+      ],
+      "claim_relationships": [
+        "Canonical metrological definitions distinguishing measurand, true quantity value, measured quantity value, accuracy, precision, measurement error, bias, random error, uncertainty, sensor, and resolution."
+      ],
+      "accessibility": "Freely downloadable official guidance PDF hosted by BIPM.",
+      "known_rights": "Copyright (c) JCGM 2012; All rights reserved (shared by BIPM, IEC, IFCC, ILAC, ISO, IUPAC, IUPAP, OIML).",
+      "rights_status": "free-to-read-all-rights-reserved-formal-clearance-deferred"
+    },
+    {
+      "citation_key": "jcgm2008gum",
+      "title": "Evaluation of Measurement Data - Guide to the Expression of Uncertainty in Measurement (GUM 1995 with Minor Corrections), JCGM 100:2008",
+      "authors": ["Joint Committee for Guides in Metrology (JCGM)"],
+      "institution": "Joint Committee for Guides in Metrology / BIPM",
+      "year": 2008,
+      "publisher": "BIPM",
+      "isbn": null,
+      "doi": "10.59161/JCGM100-2008E",
+      "url": "https://www.bipm.org/documents/20126/2071204/JCGM_100_2008_E.pdf",
+      "access_date": "2026-12-17",
+      "verified_locations": [
+        "Clauses 3.3.2, 4.1.1, 4.3.7 (rectangular distribution u = a / sqrt(3)), 5.1.2, Annex F.2.2.1 (digital resolution u = delta / (2*sqrt(3)))"
+      ],
+      "applicable_concepts": ["robotics.fundamentals.virtual-sensors"],
+      "claim_relationships": [
+        "Formal derivation of rectangular quantization standard uncertainty u_q = delta / (2*sqrt(3)) for finite digital display resolution and uncertainty evaluation principles."
+      ],
+      "accessibility": "Freely downloadable official guidance PDF hosted by BIPM.",
+      "known_rights": "Copyright (c) JCGM 2008; All rights reserved.",
+      "rights_status": "free-to-read-all-rights-reserved-formal-clearance-deferred"
+    },
+    {
+      "citation_key": "moebs2016physics",
+      "title": "University Physics Volume 1",
+      "authors": ["William Moebs", "Samuel J. Ling", "Jeff Sanny"],
+      "institution": "OpenStax, Rice University",
+      "year": 2016,
+      "publisher": "OpenStax",
+      "isbn": "978-1-938168-27-7",
+      "doi": null,
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/1-introduction",
+      "access_date": "2026-12-17",
+      "verified_locations": [
+        "Sec. 1.2 (Units and Standards), Sec. 3.1 (Eq. 3.1-3.3), Sec. 4.1 (Eq. 4.3), Sec. 5.3 (Eq. 5.3-5.6), Sec. 7.1 (Eq. 7.1-7.2), Sec. 7.3 (Eq. 7.9), Sec. 8.3 (Eq. 8.12-8.13)"
+      ],
+      "applicable_concepts": [
+        "robotics.fundamentals.kinematics",
+        "robotics.fundamentals.actuators"
+      ],
+      "claim_relationships": [
+        "Classical mechanics definitions of position, displacement, path length, velocity, uniform motion, Newton's second law, mechanical work, work-energy theorem, and conservation of energy."
+      ],
+      "accessibility": "Free open-access textbook on OpenStax.org (web and PDF).",
+      "known_rights": "OpenStax PDF states CC BY 4.0; OpenStax 2026 web page footer lists Creative Commons Attribution-NonCommercial-ShareAlike; formal license reconciliation deferred to rights audit.",
+      "rights_status": "open-cc-pending-project-rights-audit"
+    },
+    {
+      "citation_key": "strang2023linear",
+      "title": "Introduction to Linear Algebra",
+      "authors": ["Gilbert Strang"],
+      "institution": "Massachusetts Institute of Technology",
+      "year": 2023,
+      "edition": "6th",
+      "publisher": "Wellesley-Cambridge Press",
+      "isbn": "978-1-7331466-7-8",
+      "doi": null,
+      "url": "https://math.mit.edu/~gs/linearalgebra/ila6/indexila6.html",
+      "access_date": "2026-12-17",
+      "verified_locations": [
+        "Ch. 1 Sec. 1.2 (p. 9), Sec. 1.4 (p. 27); Ch. 4 Sec. 4.1 (p. 136), Sec. 4.4 (p. 168); Ch. 8 (p. 308)"
+      ],
+      "applicable_concepts": ["robotics.fundamentals.coordinate-systems"],
+      "claim_relationships": [
+        "Introductory 2x2 matrix multiplication, orthogonal matrices Q^T Q = I, and Euclidean length/dot-product preservation under 2D rotation matrices."
+      ],
+      "accessibility": "Commercial print textbook with MIT companion course website and sample PDFs.",
+      "known_rights": "Copyright (c) Gilbert Strang / Wellesley-Cambridge Press; All rights reserved.",
+      "rights_status": "copyrighted-reference-only-formal-clearance-deferred"
+    },
+    {
+      "citation_key": "sipser2012computation",
+      "title": "Introduction to the Theory of Computation",
+      "authors": ["Michael Sipser"],
+      "institution": "Massachusetts Institute of Technology",
+      "year": 2012,
+      "edition": "3rd",
+      "publisher": "Cengage Learning",
+      "isbn": "978-1-133-18779-0",
+      "doi": null,
+      "url": "https://www.cengage.com/",
+      "access_date": "2026-12-17",
+      "verified_locations": [
+        "Ch. 1 Sec. 1.1 (Finite Automata), Definition 1.5 (p. 35): 5-tuple (Q, Sigma, delta, q_0, F)"
+      ],
+      "applicable_concepts": ["robotics.fundamentals.virtual-robot-simulation"],
+      "claim_relationships": [
+        "Formal 5-tuple definition of deterministic finite automata / finite-state machines governing discrete symbolic state transitions."
+      ],
+      "accessibility": "Commercial academic textbook published by Cengage Learning.",
+      "known_rights": "Copyright (c) Cengage Learning; All rights reserved.",
+      "rights_status": "copyrighted-reference-only-formal-clearance-deferred"
+    },
+    {
+      "citation_key": "zeigler2019simulation",
+      "title": "Theory of Modeling and Simulation: Discrete Event & Iterative System Computational Foundations",
+      "authors": ["Bernard P. Zeigler", "Alexandre Muzy", "Ernesto Kofman"],
+      "institution": "University of Arizona; CNRS; National University of Rosario",
+      "year": 2019,
+      "edition": "3rd",
+      "publisher": "Academic Press",
+      "isbn": "978-0-12-813370-5",
+      "doi": "10.1016/C2016-0-03987-6",
+      "url": "https://doi.org/10.1016/C2016-0-03987-6",
+      "access_date": "2026-12-17",
+      "verified_locations": [
+        "Ch. 1 Sec. 1.1.2 (DESS vs. DTSS Discrete Time System Specifications) & Framework for Modeling and Simulation"
+      ],
+      "applicable_concepts": ["robotics.fundamentals.virtual-robot-simulation"],
+      "claim_relationships": [
+        "Formal separation between real source systems, abstract DTSS models, and executable simulators, plus verification vs. validation criteria."
+      ],
+      "accessibility": "Commercial academic reference (Academic Press / Elsevier; eBook ISBN 978-0-12-813407-8).",
+      "known_rights": "Copyright (c) 2019 Elsevier Inc.; All rights reserved.",
+      "rights_status": "copyrighted-reference-only-formal-clearance-deferred"
+    },
+    {
+      "citation_key": "collins2021simulators",
+      "title": "A Review of Physics Simulators for Robotic Applications",
+      "authors": ["Jack Collins", "Shelvin Chand", "Anthony Vanderkop", "David Howard"],
+      "institution": "CSIRO Data61; Queensland University of Technology",
+      "year": 2021,
+      "journal": "IEEE Access",
+      "volume": "9",
+      "pages": "51416-51431",
+      "publisher": "IEEE",
+      "isbn": null,
+      "doi": "10.1109/ACCESS.2021.3068769",
+      "url": "https://doi.org/10.1109/ACCESS.2021.3068769",
+      "access_date": "2026-12-17",
+      "verified_locations": [
+        "Sec. I (Introduction, p. 51416) and Sec. VII-VIII (simulation-to-reality gap)"
+      ],
+      "applicable_concepts": ["robotics.fundamentals.virtual-robot-simulation"],
+      "claim_relationships": [
+        "Scientific rationale for robotic simulation (safety, cost, resetability, faster-than-real-time execution) and explicit discussion of the simulation-to-reality gap."
+      ],
+      "accessibility": "Gold Open Access peer-reviewed article in IEEE Access.",
+      "known_rights": "Creative Commons Attribution 4.0 International (CC BY 4.0).",
+      "rights_status": "open-cc-by-4.0-pending-project-rights-audit"
+    },
+    {
+      "citation_key": "ieee2019floating",
+      "title": "IEEE Standard for Floating-Point Arithmetic (IEEE Std 754-2019, Revision of IEEE Std 754-2008)",
+      "authors": ["IEEE Computer Society"],
+      "institution": "Institute of Electrical and Electronics Engineers (IEEE)",
+      "year": 2019,
+      "publisher": "IEEE",
+      "pages": "1-84",
+      "isbn": null,
+      "doi": "10.1109/IEEESTD.2019.8766229",
+      "url": "https://doi.org/10.1109/IEEESTD.2019.8766229",
+      "access_date": "2026-12-17",
+      "verified_locations": [
+        "Binary64 interchange format, roundTiesToEven default rounding, NaN/Infinity exception rules"
+      ],
+      "applicable_concepts": [
+        "robotics.fundamentals.coordinate-systems",
+        "robotics.fundamentals.kinematics",
+        "robotics.fundamentals.virtual-sensors",
+        "robotics.fundamentals.actuators",
+        "robotics.fundamentals.feedback-control",
+        "robotics.fundamentals.virtual-robot-simulation"
+      ],
+      "claim_relationships": [
+        "Justification for 1e-12 numerical tolerances on binary64 transcendental and iterative arithmetic, round-half-to-even quantization behavior, and explicit rejection of NaN/Infinity inputs."
+      ],
+      "accessibility": "Official IEEE standard (paywalled full text; standard metadata and technical overview publicly documented).",
+      "known_rights": "Copyright (c) 2019 IEEE; All rights reserved.",
+      "rights_status": "copyrighted-standard-reference-only-formal-clearance-deferred"
+    },
+    {
+      "citation_key": "asada2005mitocw",
+      "title": "2.12 Introduction to Robotics (Fall 2005), Lecture Notes",
+      "authors": ["H. Harry Asada", "John J. Leonard"],
+      "institution": "Massachusetts Institute of Technology (MIT OpenCourseWare)",
+      "year": 2005,
+      "publisher": "MIT OpenCourseWare",
+      "isbn": null,
+      "doi": null,
+      "url": "https://ocw.mit.edu/courses/2-12-introduction-to-robotics-fall-2005/",
+      "access_date": "2026-12-17",
+      "verified_locations": [
+        "Lecture Notes Ch. 1 (Introduction), Ch. 2 (Actuators and Drive Systems), Ch. 3 (Robot Mechanisms), Ch. 4 (Planar Kinematics)"
+      ],
+      "applicable_concepts": [
+        "robotics.fundamentals.kinematics",
+        "robotics.fundamentals.actuators"
+      ],
+      "claim_relationships": [
+        "University-level conceptual framing of planar kinematics and non-operational actuator energy domains."
+      ],
+      "accessibility": "Open educational courseware hosted by MIT OpenCourseWare.",
+      "known_rights": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0) per MIT OCW Terms of Use.",
+      "rights_status": "open-cc-by-nc-sa-4.0-reference-only-pending-project-rights-audit"
+    },
+    {
+      "citation_key": "iso2021robotics",
+      "title": "ISO 8373:2021 - Robotics - Vocabulary",
+      "authors": ["International Organization for Standardization (ISO)"],
+      "institution": "International Organization for Standardization (ISO)",
+      "year": 2021,
+      "edition": "3rd",
+      "publisher": "ISO",
+      "isbn": null,
+      "doi": null,
+      "url": "https://www.iso.org/standard/75539.html",
+      "access_date": "2026-12-17",
+      "verified_locations": [
+        "Clauses 4.1 (actuator), 4.5 (configuration), 4.7-4.8 (link, joint: prismatic and revolute), 5.4 (degree of freedom)"
+      ],
+      "applicable_concepts": [
+        "robotics.fundamentals.coordinate-systems",
+        "robotics.fundamentals.kinematics",
+        "robotics.fundamentals.actuators"
+      ],
+      "claim_relationships": [
+        "International standardized vocabulary for robot actuators, configurations, joints, coordinate axes, and degrees of freedom."
+      ],
+      "accessibility": "Official ISO catalog page publicly accessible; full standard text commercial.",
+      "known_rights": "Copyright (c) ISO 2021; All rights reserved.",
+      "rights_status": "copyrighted-standard-reference-only-formal-clearance-deferred"
+    }
+  ]
+}

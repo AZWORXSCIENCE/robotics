@@ -1,0 +1,88 @@
+{
+  "schema_version": "1.2.0",
+  "id": "robotics.fundamentals.feedback-control",
+  "title": "Feedback Control",
+  "domain": "robotics",
+  "level": "beginner",
+  "version": "0.1.0",
+  "language": "en",
+  "license": "NOASSERTION",
+  "prerequisites": ["robotics.fundamentals.virtual-sensors", "robotics.fundamentals.actuators", "math.functions.linear-functions"],
+  "learning_objectives": [
+    "Define feedback and contrast open-loop versus closed-loop mathematical architectures using reference values, observed states, and tracking errors.",
+    "Formulate and solve a first-order scalar discrete-time proportional feedback recurrence relation.",
+    "Classify exact stability regimes distinguishing positive-feedback divergence, marginal stasis, monotonic convergence, deadbeat convergence, damped oscillation, sustained oscillation, and oscillatory divergence.",
+    "Describe the conceptual mathematical roles of proportional (P), integral (I), and derivative (D) terms and analyze the effects of sensor bias and command saturation.",
+    "Distinguish mathematical convergence of an abstract recurrence from reliability and safety in physical control systems."
+  ],
+  "assumptions": [
+    "The scalar feedback model assumes an idealized discrete-time integrator x_{k+1} = x_k + u_k with zero delay and synchronous discrete step index k.",
+    "Closed-form linear analysis assumes constant reference r, constant proportional gain K_p, zero bias, and unsaturated actions unless bias or saturation is explicitly introduced.",
+    "Conceptual discrete PID expressions illustrate mathematical term structure only and are not operational controller tuning rules for physical equipment.",
+    "All sequences execute in bounded steps (<= 500) using IEEE 754 binary64 arithmetic or exact integer grid states."
+  ],
+  "equations": [
+    {
+      "latex": "e_k = r - y_k",
+      "symbols": [
+        {"symbol": "e_k", "meaning": "scalar tracking error at discrete step k", "unit": "sim_unit"},
+        {"symbol": "r", "meaning": "constant desired reference value (setpoint)", "unit": "sim_unit"},
+        {"symbol": "y_k", "meaning": "observed state reading at step k", "unit": "sim_unit"}
+      ]
+    },
+    {
+      "latex": "u_k = K_p e_k",
+      "symbols": [
+        {"symbol": "u_k", "meaning": "proportional feedback command at step k", "unit": "sim_unit"},
+        {"symbol": "K_p", "meaning": "proportional feedback gain", "unit": "dimensionless"},
+        {"symbol": "e_k", "meaning": "scalar tracking error at step k", "unit": "sim_unit"}
+      ]
+    },
+    {
+      "latex": "x_{k+1} = x_k + K_p (r - x_k) = (1 - K_p) x_k + K_p r",
+      "symbols": [
+        {"symbol": "x_k, x_{k+1}", "meaning": "abstract scalar state at discrete steps k and k+1", "unit": "sim_unit"},
+        {"symbol": "r", "meaning": "desired reference value", "unit": "sim_unit"},
+        {"symbol": "K_p", "meaning": "proportional gain parameter", "unit": "dimensionless"}
+      ]
+    },
+    {
+      "latex": "e_k = (1 - K_p)^k e_0",
+      "symbols": [
+        {"symbol": "e_k", "meaning": "tracking error after k steps", "unit": "sim_unit"},
+        {"symbol": "e_0", "meaning": "initial error r - x_0", "unit": "sim_unit"},
+        {"symbol": "K_p", "meaning": "proportional gain", "unit": "dimensionless"},
+        {"symbol": "k", "meaning": "non-negative discrete step index", "unit": "dimensionless"}
+      ]
+    },
+    {
+      "latex": "u_k = K_p e_k + K_i \\sum_{j=0}^{k} e_j \\Delta t + K_d \\frac{e_k - e_{k-1}}{\\Delta t}",
+      "symbols": [
+        {"symbol": "u_k", "meaning": "conceptual discrete PID command at step k", "unit": "sim_unit"},
+        {"symbol": "e_j", "meaning": "tracking error at step j", "unit": "sim_unit"},
+        {"symbol": "K_p", "meaning": "proportional gain", "unit": "dimensionless"},
+        {"symbol": "K_i", "meaning": "integral gain", "unit": "s^-1"},
+        {"symbol": "K_d", "meaning": "derivative gain", "unit": "s"},
+        {"symbol": "\\Delta t", "meaning": "positive discrete sampling interval", "unit": "s"}
+      ]
+    },
+    {
+      "latex": "x^* = r - b",
+      "symbols": [
+        {"symbol": "x^*", "meaning": "shifted closed-loop equilibrium under constant sensor bias", "unit": "sim_unit"},
+        {"symbol": "r", "meaning": "desired reference value", "unit": "sim_unit"},
+        {"symbol": "b", "meaning": "constant additive sensor bias", "unit": "sim_unit"}
+      ]
+    }
+  ],
+  "references": ["astrom2021feedback", "ogata1995discrete", "lynch2017modern", "craig2018robotics", "jcgm2012vim", "ieee2019floating"],
+  "validation": {
+    "level": "L0",
+    "limitations": [
+      "Preliminary L0 research draft pending independent human scientific review and formal rights clearance.",
+      "Scoped strictly to abstract scalar recurrences and bounded 1D classroom grid states; excludes physical controller tuning, real-time equipment interfaces, vehicle controllers, and safety-critical implementations.",
+      "Idealized first-order scalar recurrence omits multi-order dynamics, transport delays, stochastic noise filtering, and hardware failures."
+    ]
+  },
+  "evidence": ["evidence.md"]
+}
