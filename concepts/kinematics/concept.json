@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.2.0",
+  "id": "robotics.fundamentals.kinematics",
+  "title": "Kinematics",
+  "domain": "robotics",
+  "level": "beginner",
+  "version": "0.1.0",
+  "language": "en",
+  "license": "NOASSERTION",
+  "prerequisites": ["robotics.fundamentals.coordinate-systems", "physics.mechanics.uniform-motion"],
+  "learning_objectives": [
+    "Define kinematics and distinguish purely geometric descriptions of motion from dynamics involving forces, torques, and masses.",
+    "Compute two-dimensional position, displacement, path length, velocity, scalar speed, and uniform linear and angular motion.",
+    "Represent planar virtual robot poses using three conceptual degrees of freedom (x, y, theta).",
+    "Apply discrete-time kinematic updates and analyze numerical discretization error in constant-velocity and forward-Euler planar motion models.",
+    "Evaluate the assumptions and limitations of idealized constant-velocity kinematic models relative to physical robots."
+  ],
+  "assumptions": [
+    "Virtual agents are modeled as idealized planar point particles or rigid 2D virtual poses with three degrees of freedom (x, y, theta) and zero mass or inertia.",
+    "Uniform motion assumes strictly constant translational velocity (vx, vy) and constant angular velocity omega over each time interval.",
+    "Discrete-time Euler updates approximate continuous curved trajectories as piecewise-linear steps over finite step size dt > 0.",
+    "Classroom simulations use abstract simulation length units (sim_unit) or SI meters (m), SI seconds (s) or abstract time steps, and radians (rad) for orientation."
+  ],
+  "equations": [
+    {
+      "latex": "\\Delta \\mathbf{p} = \\mathbf{p}(t_2) - \\mathbf{p}(t_1) = (x_2 - x_1,\\; y_2 - y_1)",
+      "symbols": [
+        {"symbol": "\\Delta \\mathbf{p}", "meaning": "two-dimensional displacement vector", "unit": "sim_unit"},
+        {"symbol": "\\mathbf{p}(t_1), \\mathbf{p}(t_2)", "meaning": "position vectors at initial and final instants", "unit": "sim_unit"},
+        {"symbol": "x_1, x_2, y_1, y_2", "meaning": "Cartesian position components", "unit": "sim_unit"}
+      ]
+    },
+    {
+      "latex": "\\mathbf{p}(t) = \\mathbf{p}_0 + \\mathbf{v}(t - t_0)",
+      "symbols": [
+        {"symbol": "\\mathbf{p}(t)", "meaning": "position vector at time t", "unit": "sim_unit"},
+        {"symbol": "\\mathbf{p}_0", "meaning": "initial position vector at time t_0", "unit": "sim_unit"},
+        {"symbol": "\\mathbf{v}", "meaning": "constant velocity vector", "unit": "sim_unit/s"},
+        {"symbol": "t, t_0", "meaning": "current and initial time", "unit": "s"}
+      ]
+    },
+    {
+      "latex": "v = \\|\\mathbf{v}\\|_2 = \\sqrt{v_x^2 + v_y^2}",
+      "symbols": [
+        {"symbol": "v", "meaning": "scalar speed", "unit": "sim_unit/s"},
+        {"symbol": "v_x, v_y", "meaning": "Cartesian velocity components", "unit": "sim_unit/s"}
+      ]
+    },
+    {
+      "latex": "\\theta(t) = \\theta_0 + \\omega (t - t_0)",
+      "symbols": [
+        {"symbol": "\\theta(t)", "meaning": "heading angle at time t", "unit": "rad"},
+        {"symbol": "\\theta_0", "meaning": "initial heading angle at time t_0", "unit": "rad"},
+        {"symbol": "\\omega", "meaning": "constant angular velocity", "unit": "rad/s"},
+        {"symbol": "t, t_0", "meaning": "current and initial time", "unit": "s"}
+      ]
+    },
+    {
+      "latex": "x_{k+1} = x_k + v \\cos(\\theta_k)\\Delta t, \\quad y_{k+1} = y_k + v \\sin(\\theta_k)\\Delta t, \\quad \\theta_{k+1} = \\theta_k + \\omega \\Delta t",
+      "symbols": [
+        {"symbol": "x_k, y_k", "meaning": "virtual coordinates at discrete step k", "unit": "sim_unit"},
+        {"symbol": "\\theta_k", "meaning": "heading orientation at discrete step k", "unit": "rad"},
+        {"symbol": "v", "meaning": "forward scalar speed along local heading axis", "unit": "sim_unit/s"},
+        {"symbol": "\\omega", "meaning": "angular velocity", "unit": "rad/s"},
+        {"symbol": "\\Delta t", "meaning": "discrete time step", "unit": "s"}
+      ]
+    }
+  ],
+  "references": ["lynch2017modern", "craig2018robotics", "siciliano2009robotics", "moebs2016physics", "asada2005mitocw", "iso2021robotics", "bipm2026si", "ieee2019floating"],
+  "validation": {
+    "level": "L0",
+    "limitations": [
+      "Preliminary L0 research draft pending independent human scientific review and formal rights clearance.",
+      "Scoped strictly to classroom-level planar particle and virtual pose kinematics; excludes multi-link inverse kinematics, Jacobians, operational motion planning, and physical robot controllers.",
+      "Idealized constant-velocity and forward-Euler models neglect acceleration ramps, inertia, wheel slip, contact friction, and actuator saturation."
+    ]
+  },
+  "evidence": ["evidence.md"]
+}

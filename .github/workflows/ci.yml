@@ -1,0 +1,32 @@
+name: Mission 08 engineering checks
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: AZWORXSCIENCE/core
+          ref: 538f9dc36969837593076d0c4921b22f181a10e8
+          path: .core
+          persist-credentials: false
+      - name: Validate pinned Core schema
+        run: |
+          test "$(git -C .core rev-parse HEAD)" = 538f9dc36969837593076d0c4921b22f181a10e8
+          python3 -m venv .venv
+          .venv/bin/python -m pip install -r .core/requirements.txt
+          .venv/bin/python .core/validator.py concepts/*/concept.json
+      - name: Verify handoff and execute all manifest cases
+        run: |
+          ulimit -t 60
+          ulimit -v 1048576
+          timeout 90 python3 -I -B tests/run_cases.py .

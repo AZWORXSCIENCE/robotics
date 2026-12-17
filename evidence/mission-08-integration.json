@@ -1,0 +1,121 @@
+{
+  "mission": "08",
+  "repository": "robotics",
+  "provenance": {
+    "input": "Founder-supplied Gemini research handoff; ChatGPT engineering integration only",
+    "archive": "AZWORXSCIENCE-Robotics-Mission08.zip",
+    "archive_sha256": "6ee68f5ddff861889be20ef895d18b63bb8e3785258c67bbfb260d171bddce54",
+    "source_rights_review": "pending",
+    "scientific_human_review": "pending"
+  },
+  "validation_level": "L0",
+  "license": "NOASSERTION",
+  "core_revision": "538f9dc36969837593076d0c4921b22f181a10e8",
+  "schema_version": "1.2.0",
+  "inventory": {
+    "coordinate-systems": {
+      "id": "robotics.fundamentals.coordinate-systems",
+      "prerequisites": [
+        "math.geometry.vectors-2d",
+        "math.trigonometry.right-triangles"
+      ]
+    },
+    "kinematics": {
+      "id": "robotics.fundamentals.kinematics",
+      "prerequisites": [
+        "robotics.fundamentals.coordinate-systems",
+        "physics.mechanics.uniform-motion"
+      ]
+    },
+    "virtual-sensors": {
+      "id": "robotics.fundamentals.virtual-sensors",
+      "prerequisites": [
+        "robotics.fundamentals.coordinate-systems",
+        "physics.measurement.si-units"
+      ]
+    },
+    "actuators": {
+      "id": "robotics.fundamentals.actuators",
+      "prerequisites": [
+        "physics.mechanics.newtons-second-law",
+        "physics.mechanics.energy-conservation"
+      ]
+    },
+    "feedback-control": {
+      "id": "robotics.fundamentals.feedback-control",
+      "prerequisites": [
+        "robotics.fundamentals.virtual-sensors",
+        "robotics.fundamentals.actuators",
+        "math.functions.linear-functions"
+      ]
+    },
+    "virtual-robot-simulation": {
+      "id": "robotics.fundamentals.virtual-robot-simulation",
+      "prerequisites": [
+        "robotics.fundamentals.kinematics",
+        "robotics.fundamentals.feedback-control",
+        "computer-science.algorithms.algorithm-design"
+      ]
+    }
+  },
+  "handoff_sha256": {
+    "CONCEPT_DEPENDENCIES.json": "8bcedb23d9fc79bd1d36252c0bf38939119f12ab63e97b4b4128fa0fa8beae67",
+    "MANIFEST.json": "33db833203bf5aa834692087e52a9fa87506ebfe1bafd0878f542789e3c09673",
+    "REFERENCES.bib": "a530f3bb577615f035a8d3477934f188573554eb69c5052eee209ab13b1962b9",
+    "RESEARCH_SUMMARY.md": "7d352fb5f86682e0a5ebe50f898871607c8d6a466fb7e729f10a4bdcfb55afe1",
+    "SOURCE_REGISTRY.json": "bf796d06e4f9c926df59327a1607c1cba4d1c3919c45d4c073cd42acde8df0d5",
+    "concepts/actuators/concept.json": "27b52d5e41b4bf73c149876b4863a34265dd7aad0754a0f6c59d480f22268235",
+    "concepts/actuators/derivation.md": "46b83386bf9f024bc213ab215b19d548eb26b51e77e3fef6b5e03ad77d4d864c",
+    "concepts/actuators/evidence.md": "356ae9f1256ee33c177459b59ae70ed3e190121a7841a5297d3309b25a3ed36d",
+    "concepts/actuators/examples.py": "b28636431a026ea51739a31b52af54d6350dfd91c3023e2c7e1caeb331dd7c15",
+    "concepts/actuators/learn.id.md": "5aa11eb2052e185330002fa6f0c258a4e96e38cca863750994c3b65642a8e09c",
+    "concepts/actuators/references.bib": "37d2c296f453bde29a3a7373ae455607f8ad0bac35978f9f50b7449d58b19846",
+    "concepts/actuators/test_cases.json": "7ece72d8a9c1769de566cda195c6ff39a429033a331c440d59e347c39b5fff85",
+    "concepts/actuators/theory.md": "946bcdec591910a0f877cbf6f200ea6ce9ba6d59c4b5aa6f80a275c584ab2819",
+    "concepts/coordinate-systems/concept.json": "3208bed6ab911c3bcba894320b2aa71a895663e08e181d6a0bc841868328a928",
+    "concepts/coordinate-systems/derivation.md": "3897c0fab4edb41819b5f0b6a809b68507db5d561d91d49b169b84b6e330c111",
+    "concepts/coordinate-systems/evidence.md": "34052ea755415bb982ccf221a3f92e907b8c6824ffb61dc929a581642dfa642a",
+    "concepts/coordinate-systems/examples.py": "0ab283a73948f85e0bece9839da9adad271a4aadc1a63b5472ce1ecca71ac4c8",
+    "concepts/coordinate-systems/learn.id.md": "b0c733ec3a57954ac2bc2f10894523c6fa5c88c49935e440d652dce18b0f5891",
+    "concepts/coordinate-systems/references.bib": "a1deee4f88e982ee4e0225bc0e51ef0f79edf0771c043ba17cb8197c9edc6d96",
+    "concepts/coordinate-systems/test_cases.json": "c57dd7314db4db36e4f03c5003efa37936cbc4167a3fa4740ce2c1f58526aeae",
+    "concepts/coordinate-systems/theory.md": "1a53d01ce7e5f81c5ec46dc74dc3bc7b3b972c801a5efcf6082c2720befbc82b",
+    "concepts/feedback-control/concept.json": "8c012a8fd84c307da4bcba29b3b40e29a5129526dfbd1a2f9821f2553f95981e",
+    "concepts/feedback-control/derivation.md": "ac5ebf8823a2cd65e46afdff693388cd334152495ac08cc898cd94760061c945",
+    "concepts/feedback-control/evidence.md": "b60edce68c17391626108024b4cf1782bac3caa0350c6cab48361e67092ac156",
+    "concepts/feedback-control/examples.py": "c1e3359674292cf5cc19aad7c5565688458c38f849f56fda16c90d5c4a9188d8",
+    "concepts/feedback-control/learn.id.md": "7228e1eeb39b1e2c76f74f4c0e5f7dcbbc9032a76851f981f0fcab43d1134b2a",
+    "concepts/feedback-control/references.bib": "7730ed79408a7413799ca8c7bb06c2eae94d9e0c307359856df5eccc44b45154",
+    "concepts/feedback-control/test_cases.json": "e6a0461a7d4b04c49e879b3fb59429b073cf80a6950f00e665498f5a1274edd3",
+    "concepts/feedback-control/theory.md": "5891a396cdaf4ce7f77555c9f77086af59caa8342da5f7a4642695990ff58819",
+    "concepts/kinematics/concept.json": "50123ee200d4433a1aefab357bf86150f0fc14c81c415543ce9cc155d72feb10",
+    "concepts/kinematics/derivation.md": "99d268d301f095157f3cb32c2dad62921de708848e9f47ca19d137629a3425fe",
+    "concepts/kinematics/evidence.md": "5c90ac3a1694508f5dd520493619c7071b106711982d70d1510ae783ce0a780d",
+    "concepts/kinematics/examples.py": "25ea01e68868bbea5e3b66424a18692eb56365ea077f10b497b8b61a8ece53a6",
+    "concepts/kinematics/learn.id.md": "bc006a29dfa18c760e721dc0c5f2466288e341d293185f63a202d1c84771705f",
+    "concepts/kinematics/references.bib": "86c5d234d0904dfbd298ecf804a4ad9b0ce25266babd00fd7b6c711c83bda6b7",
+    "concepts/kinematics/test_cases.json": "9f88e0a4813d705e874fa39200df819e360407327c250f8fa1e9def11e0b1b42",
+    "concepts/kinematics/theory.md": "440a66d3d2fad24654317b07370558ed62c8e6181e5c59e1f370fdfa90e71782",
+    "concepts/virtual-robot-simulation/concept.json": "4da553a5950ecf128fe44b2ac5a256188f7583aec74f05e137b1b9dedbda269e",
+    "concepts/virtual-robot-simulation/derivation.md": "c7723adb9919762d66c2ba19643f27b0317058c1616c84ec2eddf529f0f3f16b",
+    "concepts/virtual-robot-simulation/evidence.md": "b29cddf05efa5c1842f8d54c97f14d3366d6871565bf89093237649fb2f34b86",
+    "concepts/virtual-robot-simulation/examples.py": "e9148f030b20fbb5bb1985fcebb254ce5efb15a64f51cd02e3fa55a05e062ad7",
+    "concepts/virtual-robot-simulation/learn.id.md": "2ad308b6d0264354449c755ba88cbe5771c3c00e92e044a27a54d4dc14540872",
+    "concepts/virtual-robot-simulation/references.bib": "24541e6db2781e838dfa38d14a0b711ab69aea599bf6875ae1b7af0767b564a0",
+    "concepts/virtual-robot-simulation/test_cases.json": "cd605d09a154e2e0d824403267c8d923a09e8ac94554b957a2edcad27de711bd",
+    "concepts/virtual-robot-simulation/theory.md": "d957e306411ee2de27ef94284cd44de0741ddef04cbcee47b76e1fab26b7e322",
+    "concepts/virtual-sensors/concept.json": "abc9011105cfc09e4f975dc2500c238e3278fe0309f364e034db4365e61da0ab",
+    "concepts/virtual-sensors/derivation.md": "4b22311ac158b0dc640c8fe9f859286654c87fb3074f015f8da4edc36a45708b",
+    "concepts/virtual-sensors/evidence.md": "3b805a783dbdc85a726f090b39b1bd5f0fe21ef57e39e323a804e70d9c0eb740",
+    "concepts/virtual-sensors/examples.py": "c1f4aae9cde288a15e5e5c9a6acd614747a2e5b5c59c94726da1c8a25d756c94",
+    "concepts/virtual-sensors/learn.id.md": "72b1e71647463c971e8071fb0748ea3f7d3f171563dea3415e099adc075b71b8",
+    "concepts/virtual-sensors/references.bib": "33bc0d1938ab4bcab7a12ae4dea06775d00a8e20412fe37b7a6293e7460b2c29",
+    "concepts/virtual-sensors/test_cases.json": "82bd9b7e0e2a7414dda46537d5d9f699e81fed350542d8bd8ff3bf542fecccda",
+    "concepts/virtual-sensors/theory.md": "bb2f07b2134a7d17eeccc29a81aef7fc75f96b551f6777c0a4052cff4ffce895"
+  },
+  "expected_test_cases": 78,
+  "local_environment": {
+    "python": "3.12.16"
+  },
+  "verified_scope": "ZIP integrity, UTF-8, strict JSON, official Core validator, manifest case execution, bibliography key parity, canonical ID and prerequisite matches. Not validation of external publications or scientific truth. Original Gemini handoff files preserved. CI separately records actual rerun outcomes."
+}

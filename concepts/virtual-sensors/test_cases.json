@@ -1,0 +1,21 @@
+{
+  "concept_id": "robotics.fundamentals.virtual-sensors",
+  "version": "0.1.0",
+  "execution_status": "PASS (pre-export Python 3.11.8 sandbox: 13/13 RFC-8259 JSON cases + seeded determinism + 2/2 direct NaN/Inf probes; repository CI NOT RUN)",
+  "tolerance_policy": "abs_tol=1e-12 and rel_tol=1e-12 for IEEE 754 binary64 arithmetic, GUM uncertainty, and series statistics; exact checks for None, integer counts, and exceptions.",
+  "cases": [
+    {"id": "SENS_N01", "category": "normal", "function": "observe_scalar_deterministic", "input": {"true_value": 10.0, "bias": 0.25, "perturbation": -0.1}, "expected": 10.15, "analytical_reference": "10.0 + 0.25 - 0.10 = 10.15.", "abs_tol": 1e-12, "rel_tol": 1e-12},
+    {"id": "SENS_N02", "category": "normal", "function": "observe_vector_2d_deterministic", "input": {"true_point": [3.0, 4.0], "bias": [0.1, -0.2], "perturbation": [0.02, 0.04], "resolution": 0.1}, "expected": [3.1, 3.8], "analytical_reference": "Raw [3.12, 3.84] quantized to 0.1 step yields [3.1, 3.8].", "abs_tol": 1e-12, "rel_tol": 1e-12},
+    {"id": "SENS_N03", "category": "normal", "function": "quantize_value", "input": {"value": 2.37, "resolution": 0.25}, "expected": 2.25, "analytical_reference": "round(9.48)*0.25 = 2.25.", "abs_tol": 1e-12, "rel_tol": 1e-12},
+    {"id": "SENS_N04", "category": "normal", "function": "quantization_standard_uncertainty", "input": {"resolution": 0.6}, "expected": 0.17320508075688773, "analytical_reference": "0.6 / (2*sqrt(3)) = 0.1*sqrt(3).", "abs_tol": 1e-12, "rel_tol": 1e-12},
+    {"id": "SENS_N05", "category": "normal", "function": "summarize_measurement_series", "input": {"true_value": 10.0, "observations": [10.2, 10.2, null, 10.2]}, "expected": {"total_samples": 4, "valid_count": 3, "missing_count": 1, "mean_observation": 10.2, "empirical_bias": 0.2, "sample_std": 0.0, "rmse": 0.2}, "analytical_reference": "3 valid readings at 10.2 + 1 None.", "abs_tol": 1e-12, "rel_tol": 1e-12},
+    {"id": "SENS_B01", "category": "boundary", "function": "observe_scalar_deterministic", "input": {"true_value": 15.0, "bias": 0.0, "perturbation": 0.0, "min_range": 0.0, "max_range": 10.0}, "expected": 10.0, "analytical_reference": "Upper range clamp to 10.0.", "abs_tol": 1e-12, "rel_tol": 1e-12},
+    {"id": "SENS_B02", "category": "boundary", "function": "observe_scalar_deterministic", "input": {"true_value": 5.0, "is_missing": true}, "expected": null, "analytical_reference": "Missing flag returns None.", "abs_tol": 0.0, "rel_tol": 0.0},
+    {"id": "SENS_B03", "category": "numerical_precision", "function": "quantize_value", "input": {"value": 2.5, "resolution": 1.0}, "expected": 2.0, "analytical_reference": "IEEE 754 round-half-to-even maps 2.5 to 2.0.", "abs_tol": 1e-12, "rel_tol": 1e-12},
+    {"id": "SENS_D01", "category": "degenerate", "function": "observe_scalar_deterministic", "input": {"true_value": 4.5, "bias": 0.0, "perturbation": 0.0}, "expected": 4.5, "analytical_reference": "Ideal sensor returns exact state.", "abs_tol": 1e-12, "rel_tol": 1e-12},
+    {"id": "SENS_DET01", "category": "determinism", "function": "sample_uniform_signal", "input": {"values": [0.0, 1.0, 2.0, 3.0, 4.0, 5.0], "sample_stride": 2}, "expected": [0.0, 2.0, 4.0], "analytical_reference": "Stride-2 indices 0, 2, 4.", "abs_tol": 1e-12, "rel_tol": 1e-12},
+    {"id": "SENS_DET02", "category": "determinism", "function": "observe_seeded_gaussian_series", "input": {"true_value": 5.0, "n_samples": 4, "bias": 0.5, "noise_std": 0.0, "seed": 42}, "expected": [5.5, 5.5, 5.5, 5.5], "analytical_reference": "Zero-variance Gaussian returns constant [5.5]*4.", "abs_tol": 1e-12, "rel_tol": 1e-12},
+    {"id": "SENS_E01", "category": "invalid", "function": "quantize_value", "input": {"value": 1.0, "resolution": 0.0}, "expected_exception": "ValueError", "analytical_reference": "Zero resolution is invalid.", "abs_tol": 0.0, "rel_tol": 0.0},
+    {"id": "SENS_E02", "category": "invalid", "function": "summarize_measurement_series", "input": {"true_value": 5.0, "observations": [null, null]}, "expected_exception": "ValueError", "analytical_reference": "All-missing series has undefined mean.", "abs_tol": 0.0, "rel_tol": 0.0}
+  ]
+}

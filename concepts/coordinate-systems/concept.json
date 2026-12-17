@@ -1,0 +1,84 @@
+{
+  "schema_version": "1.2.0",
+  "id": "robotics.fundamentals.coordinate-systems",
+  "title": "Coordinate Systems",
+  "domain": "robotics",
+  "level": "beginner",
+  "version": "0.1.0",
+  "language": "en",
+  "license": "NOASSERTION",
+  "prerequisites": ["math.geometry.vectors-2d", "math.trigonometry.right-triangles"],
+  "learning_objectives": [
+    "Represent positions and orientations of virtual two-dimensional bodies using Cartesian reference frames, origins, and degree/radian angular conventions.",
+    "Construct and apply two-dimensional rotation matrices and rigid-body transformations between local and global reference frames.",
+    "Distinguish active point transformations from passive coordinate-frame transformations and apply consistent right-handed sign conventions.",
+    "Compose sequential two-dimensional rigid transformations, compute exact inverse transformations, and verify orthogonality and Euclidean distance invariants.",
+    "Evaluate boundary and IEEE 754 floating-point precision cases including zero rotation, full rotation, negative angles, and coincident points."
+  ],
+  "assumptions": [
+    "All geometry occurs in flat two-dimensional Euclidean space R^2 equipped with right-handed Cartesian axes (positive x right, positive y up, positive angles counterclockwise).",
+    "Coordinate frames are idealized rigid mathematical references with zero physical compliance, mounting misalignment, or calibration drift.",
+    "Positions use arbitrary abstract simulation length units (sim_unit) unless explicitly mapped to SI meters (m); trigonometric arguments use radians (rad).",
+    "Computational examples use IEEE 754 binary64 floating-point arithmetic with explicitly stated numerical tolerances."
+  ],
+  "equations": [
+    {
+      "latex": "\\theta_{\\text{rad}} = \\theta_{\\text{deg}} \\cdot \\frac{\\pi}{180}",
+      "symbols": [
+        {"symbol": "\\theta_{\\text{rad}}", "meaning": "plane angle expressed in radians", "unit": "rad"},
+        {"symbol": "\\theta_{\\text{deg}}", "meaning": "plane angle expressed in degrees", "unit": "deg"},
+        {"symbol": "\\pi", "meaning": "ratio of circle circumference to diameter", "unit": "dimensionless"}
+      ]
+    },
+    {
+      "latex": "R(\\theta) = \\begin{bmatrix} \\cos\\theta & -\\sin\\theta \\\\ \\sin\\theta & \\cos\\theta \\end{bmatrix}",
+      "symbols": [
+        {"symbol": "R(\\theta)", "meaning": "two-dimensional counterclockwise proper rotation matrix in SO(2)", "unit": "dimensionless"},
+        {"symbol": "\\theta", "meaning": "counterclockwise rotation angle", "unit": "rad"}
+      ]
+    },
+    {
+      "latex": "R(\\theta)^T R(\\theta) = I_2, \\quad \\det(R(\\theta)) = 1",
+      "symbols": [
+        {"symbol": "R(\\theta)", "meaning": "two-dimensional proper rotation matrix", "unit": "dimensionless"},
+        {"symbol": "I_2", "meaning": "2x2 identity matrix", "unit": "dimensionless"},
+        {"symbol": "\\theta", "meaning": "rotation angle", "unit": "rad"}
+      ]
+    },
+    {
+      "latex": "\\mathbf{p}_G = R(\\theta)\\mathbf{p}_L + \\mathbf{t}",
+      "symbols": [
+        {"symbol": "\\mathbf{p}_G", "meaning": "position vector expressed in global frame {G}", "unit": "sim_unit"},
+        {"symbol": "\\mathbf{p}_L", "meaning": "position vector expressed in local frame {L}", "unit": "sim_unit"},
+        {"symbol": "\\mathbf{t}", "meaning": "origin of local frame {L} expressed in global frame {G}", "unit": "sim_unit"},
+        {"symbol": "R(\\theta)", "meaning": "rotation matrix orienting {L} relative to {G}", "unit": "dimensionless"}
+      ]
+    },
+    {
+      "latex": "\\mathbf{p}_L = R(\\theta)^T (\\mathbf{p}_G - \\mathbf{t})",
+      "symbols": [
+        {"symbol": "\\mathbf{p}_L", "meaning": "recovered position vector in local frame {L}", "unit": "sim_unit"},
+        {"symbol": "\\mathbf{p}_G", "meaning": "position vector in global frame {G}", "unit": "sim_unit"},
+        {"symbol": "\\mathbf{t}", "meaning": "local frame origin in global frame {G}", "unit": "sim_unit"},
+        {"symbol": "R(\\theta)^T", "meaning": "transpose (exact inverse) of R(theta)", "unit": "dimensionless"}
+      ]
+    },
+    {
+      "latex": "\\|\\mathbf{p}_G - \\mathbf{q}_G\\|_2 = \\|\\mathbf{p}_L - \\mathbf{q}_L\\|_2",
+      "symbols": [
+        {"symbol": "\\mathbf{p}_G, \\mathbf{q}_G", "meaning": "pair of points expressed in global frame {G}", "unit": "sim_unit"},
+        {"symbol": "\\mathbf{p}_L, \\mathbf{q}_L", "meaning": "same pair of points expressed in local frame {L}", "unit": "sim_unit"}
+      ]
+    }
+  ],
+  "references": ["lynch2017modern", "craig2018robotics", "strang2023linear", "bipm2026si", "iso2021robotics", "ieee2019floating"],
+  "validation": {
+    "level": "L0",
+    "limitations": [
+      "Preliminary L0 research draft pending independent human scientific review and formal rights clearance.",
+      "Scoped strictly to planar 2D Euclidean rigid transformations; 3D SO(3), Euler angles, and unit quaternions are deferred to advanced modules.",
+      "Abstract mathematical coordinate frames omit physical sensor calibration errors, mounting offsets, and structural deformation."
+    ]
+  },
+  "evidence": ["evidence.md"]
+}

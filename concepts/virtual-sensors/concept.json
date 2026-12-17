@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.2.0",
+  "id": "robotics.fundamentals.virtual-sensors",
+  "title": "Virtual Sensors",
+  "domain": "robotics",
+  "level": "beginner",
+  "version": "0.1.0",
+  "language": "en",
+  "license": "NOASSERTION",
+  "prerequisites": ["robotics.fundamentals.coordinate-systems", "physics.measurement.si-units"],
+  "learning_objectives": [
+    "Distinguish an underlying true system state (measurand) from a virtual sensor observation subject to systematic and random error.",
+    "Formulate scalar and two-dimensional vector additive measurement equations incorporating bias, synthetic perturbation, uniform quantization, range clamping, and missing observations.",
+    "Differentiate metrological accuracy, precision, systematic bias, random noise, resolution, and rectangular quantization standard uncertainty.",
+    "Model discrete uniform sampling and reproducible fixed-seed Gaussian observation sequences with explicitly stated statistical assumptions.",
+    "Contrast idealized mathematical measurement models with physical sensing instruments and analyze rounding, saturation, missing-data, and invalid-input edge cases."
+  ],
+  "assumptions": [
+    "Virtual observations follow an additive scalar or component-wise 2D error model y = x + b + eps followed by optional uniform quantization and range clamping.",
+    "Uniform quantization follows IEEE 754 round-half-to-even rounding and models digital resolution uncertainty via a rectangular distribution on [-Delta/2, +Delta/2].",
+    "Synthetic random sequences assume independent, identically distributed zero-mean Gaussian perturbations drawn from an explicitly seeded local PRNG.",
+    "All models operate strictly on abstract classroom coordinates, grid cells, and synthetic numerical series; physical transducer electronics and real-world sensing pipelines are excluded."
+  ],
+  "equations": [
+    {
+      "latex": "y = x + b + \\varepsilon",
+      "symbols": [
+        {"symbol": "y", "meaning": "observed scalar measurement value", "unit": "sim_unit"},
+        {"symbol": "x", "meaning": "underlying true state value (measurand)", "unit": "sim_unit"},
+        {"symbol": "b", "meaning": "systematic measurement bias (constant offset)", "unit": "sim_unit"},
+        {"symbol": "\\varepsilon", "meaning": "random noise or deterministic synthetic perturbation", "unit": "sim_unit"}
+      ]
+    },
+    {
+      "latex": "e = y - x = b + \\varepsilon",
+      "symbols": [
+        {"symbol": "e", "meaning": "total scalar measurement error", "unit": "sim_unit"},
+        {"symbol": "y", "meaning": "observed scalar measurement", "unit": "sim_unit"},
+        {"symbol": "x", "meaning": "underlying true state value", "unit": "sim_unit"},
+        {"symbol": "b", "meaning": "systematic bias", "unit": "sim_unit"},
+        {"symbol": "\\varepsilon", "meaning": "perturbation term", "unit": "sim_unit"}
+      ]
+    },
+    {
+      "latex": "y_q = \\Delta \\cdot \\operatorname{round}\\!\\left(\\frac{y}{\\Delta}\\right)",
+      "symbols": [
+        {"symbol": "y_q", "meaning": "uniformly quantized observation", "unit": "sim_unit"},
+        {"symbol": "y", "meaning": "unquantized scalar observation", "unit": "sim_unit"},
+        {"symbol": "\\Delta", "meaning": "strictly positive resolution step size", "unit": "sim_unit"}
+      ]
+    },
+    {
+      "latex": "u_q = \\frac{\\Delta}{2\\sqrt{3}}",
+      "symbols": [
+        {"symbol": "u_q", "meaning": "rectangular standard uncertainty due to finite digital resolution", "unit": "sim_unit"},
+        {"symbol": "\\Delta", "meaning": "quantization resolution interval", "unit": "sim_unit"}
+      ]
+    },
+    {
+      "latex": "t_k = t_0 + k T_s, \\quad f_s = \\frac{1}{T_s}",
+      "symbols": [
+        {"symbol": "t_k", "meaning": "k-th discrete sampling instant", "unit": "s"},
+        {"symbol": "t_0", "meaning": "initial sampling instant", "unit": "s"},
+        {"symbol": "k", "meaning": "non-negative integer sample index", "unit": "dimensionless"},
+        {"symbol": "T_s", "meaning": "uniform sampling period", "unit": "s"},
+        {"symbol": "f_s", "meaning": "sampling frequency", "unit": "Hz"}
+      ]
+    }
+  ],
+  "references": ["jcgm2012vim", "jcgm2008gum", "bipm2026si", "thrun2005probabilistic", "siciliano2009robotics", "ogata1995discrete", "ieee2019floating"],
+  "validation": {
+    "level": "L0",
+    "limitations": [
+      "Preliminary L0 research draft pending independent human scientific review and formal rights clearance.",
+      "Scoped strictly to synthetic mathematical measurement models in classroom simulations; excludes hardware sensor interfaces, physical sensing pipelines, surveillance, identification, and target tracking.",
+      "Idealized additive i.i.d. models omit thermal drift, hysteresis, nonlinear gain error, cross-sensitivity, and environmental interference."
+    ]
+  },
+  "evidence": ["evidence.md"]
+}
